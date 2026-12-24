@@ -1,0 +1,7 @@
+{% extends "blog/base.html" %}
+{% block title %}{{ page.title }} | {% endblock %}
+{% block content %}
+<article class="post"><h2>{{ page.title }}</h2>
+{{ page.body|urlize|linebreaks }}
+</article>
+{% endblock %}

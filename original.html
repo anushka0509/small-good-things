@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Small Good Things</title>
+<meta name="claude:search" content="A personal lifestyle blog with short essays about everyday routines, home, food and slowing down. Readers browse a list of posts and open one to read it. Calm, bookish look with a serif headline face and a blue and marigold palette. Includes an About the author page and a contact page. Similar to a personal journal or newsletter archive.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f5f7f6;--ink:#1d2740;--mute:#5d6678;--line:#d9dee3;--accent:#c98a0b;--card:#ffffff;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#141a2b;--ink:#eef1f6;--mute:#a3acbf;--line:#2b3550;--accent:#f0b340;--card:#1b2340;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#141a2b;--ink:#eef1f6;--mute:#a3acbf;--line:#2b3550;--accent:#f0b340;--card:#1b2340;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 "DM Sans",system-ui,sans-serif}
+.wrap{max-width:640px;margin:0 auto;padding:28px 22px 64px}
+header{padding:20px 0 28px;border-bottom:2px solid var(--ink)}
+header a{color:inherit;text-decoration:none}
+h1,h2{font-family:Fraunces,Georgia,serif;line-height:1.15;margin:0}
+h1{font-size:clamp(2.2rem,8vw,3.1rem);font-weight:700;letter-spacing:-.02em}
+.by{margin:8px 0 0;font-weight:500;color:var(--accent)}
+.tag{color:var(--mute);margin:10px 0 0;max-width:30em}
+nav{display:flex;gap:22px;flex-wrap:wrap;margin-top:22px}
+nav a{color:var(--mute);text-decoration:none;font-weight:500;padding-bottom:4px;border-bottom:2px solid transparent}
+nav a:hover{color:var(--ink)}
+nav a[aria-current]{color:var(--ink);border-bottom-color:var(--accent)}
+.item{display:block;padding:24px 0;border-bottom:1px solid var(--line);color:inherit;text-decoration:none}
+.item h2{font-size:1.55rem;font-weight:500}
+.item:hover h2,.item:focus-visible h2{color:var(--accent)}
+.item p{margin:8px 0 0;color:var(--mute)}
+.meta{font-size:.9rem;color:var(--mute);margin-bottom:6px}
+.post h2{font-size:clamp(2rem,7vw,2.6rem);font-weight:700;letter-spacing:-.015em;margin-top:28px}
+.post .meta{margin-top:12px}
+.post p{font-family:Fraunces,Georgia,serif;font-weight:500;font-size:1.12rem;line-height:1.75;margin:1.1em 0}
+.back{display:inline-block;margin-top:24px;color:var(--ink);font-weight:500;border-bottom:2px solid var(--accent);text-decoration:none}
+.note{margin-top:40px;padding:18px 20px;background:var(--card);border-left:4px solid var(--accent)}
+.note p{font-family:"DM Sans",sans-serif;font-size:1rem;margin:0;color:var(--mute)}
+footer{margin-top:40px;color:var(--mute);font-size:.9rem}
+a:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><a href="#home"><h1>Small Good Things</h1></a>
+<p class="by">by Panda</p>
+<p class="tag">Notes on slow mornings, simple meals and a home that feels like yours.</p>
+<nav id="nav"><a href="#home">Home</a><a href="#about">About the author</a><a href="#contact">Contact</a></nav></header>
+<main id="app"></main>
+<footer>© 2026 Panda. New posts every other Sunday.</footer>
+</div>
+<script>
+var posts=[
+{id:"the-ten-minute-morning",title:"The ten-minute morning",date:"Dec 7, 2026",mins:3,
+blurb:"I stopped trying to overhaul my routine and kept only the part that worked.",
+body:["For years I collected morning routines the way other people collect mugs. Cold plunges, journaling prompts, a 5 a.m. alarm that lasted nine days.","What finally stuck was smaller: ten minutes, no phone. I open the window, fill a glass of water and make coffee without hurrying it.","Nothing about it is impressive. That’s the point. A routine you can do on your worst day is worth more than a perfect one you do twice.","If you want to try it, pick one thing you already do and give it ten quiet minutes. Notice what changes."]},
+{id:"one-pot-sunday",title:"One-pot Sunday",date:"Nov 23, 2026",mins:2,
+blurb:"A big pot of something warm on Sunday makes the whole week easier.",
+body:["Every Sunday I make one large pot of soup, beans or stew. It’s rarely fancy: onions, garlic, whatever vegetables are tired, a good amount of salt.","By Wednesday I’m grateful to past me. Lunch is already sorted, and the kitchen stays quiet on busy nights.","The trick is to season it again when you reheat it. A squeeze of lemon or a spoon of yogurt makes a leftover taste new."]},
+{id:"a-shelf-of-nothing",title:"A shelf of nothing",date:"Nov 9, 2026",mins:2,
+blurb:"Leaving one shelf empty changed how I think about stuff.",
+body:["There’s a shelf by my front door that holds nothing. No candle, no plant, no tray of keys.","It started as an accident, then became a rule. Empty space gives your eyes somewhere to rest, and it reminds me I don’t have to fill every gap.","Try it for a month. If you miss what used to be there, put it back. Most people don’t."]}];
+var app=document.getElementById("app");
+var pages={
+about:{title:"About the author",body:["Hi, I’m Panda. I write about the small habits that make days feel calmer: slow mornings, simple food and a tidy corner to think in.","I started this blog after burning out on big life overhauls. Now I try one small change at a time and write down what actually sticks.","When I’m not writing, you’ll find me cooking a big pot of something, reading on the sofa or walking with no destination."]},
+contact:{title:"Contact",body:["I read every message. Send a note about a post, a topic you’d like me to cover, or just to say hello.","Email: hello@example.com (replace with your real address)"]}};
+function page(k){var d=pages[k];app.innerHTML='<article class="post"><h2>'+d.title+'</h2>'+d.body.map(function(t){return '<p>'+t+'</p>'}).join("")+'</article>';document.title=d.title+" | Small Good Things";}
+function home(){
+app.innerHTML=posts.map(function(p){return '<a class="item" href="#'+p.id+'"><div class="meta">'+p.date+' · '+p.mins+' min read</div><h2>'+p.title+'</h2><p>'+p.blurb+'</p></a>'}).join("");
+document.title="Small Good Things";}
+function show(p){
+app.innerHTML='<article class="post"><a class="back" href="#home">Back to all posts</a><h2>'+p.title+'</h2><div class="meta">'+p.date+' · '+p.mins+' min read</div>'+p.body.map(function(t){return '<p>'+t+'</p>'}).join("")+'<div class="note"><p>Enjoyed this? Next post lands in two weeks.</p></div></article>';
+document.title=p.title+" | Small Good Things";}
+function route(){
+var h=location.hash.replace("#","");
+var p=posts.filter(function(x){return x.id===h})[0];
+if(p)show(p);else if(pages[h])page(h);else home();
+var cur=(p||!pages[h])?"home":h;
+document.querySelectorAll("#nav a").forEach(function(a){a.getAttribute("href")==="#"+cur?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current")});
+window.scrollTo(0,0);}
+window.addEventListener("hashchange",route);route();
+</script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+{% extends "blog/base.html" %}
+{% block title %}{{ post.title }} | {% endblock %}
+{% block description %}{{ post.blurb }}{% endblock %}
+{% block content %}
+<article class="post"><a class="back" href="{% url 'home' %}">Back to all posts</a><h2>{{ post.title }}</h2>
+<div class="meta">{% if post.status == "draft" %}<span class="draft">Draft preview</span> · {% endif %}{{ post.published_at|date:"M j, Y" }} · {{ post.minutes }} min read</div>
+{{ post.body|linebreaks }}
+</article>
+{% endblock %}

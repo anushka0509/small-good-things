@@ -1,0 +1,24 @@
+{% load static %}<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{% block title %}{% endblock %}Small Good Things</title>
+<meta name="description" content="{% block description %}Notes on slow mornings, simple meals and a home that feels like yours.{% endblock %}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{% static 'blog/style.css' %}">
+</head>
+<body>
+<div class="wrap">
+<header><a href="{% url 'home' %}"><h1>Small Good Things</h1></a>
+<p class="by">by Panda</p>
+<p class="tag">Notes on slow mornings, simple meals and a home that feels like yours.</p>
+{% with here=request.resolver_match.url_name %}
+<nav><a href="{% url 'home' %}"{% if here == 'home' or here == 'post' %} aria-current="page"{% endif %}>Home</a><a href="{% url 'about' %}"{% if here == 'about' %} aria-current="page"{% endif %}>About the author</a><a href="{% url 'contact' %}"{% if here == 'contact' %} aria-current="page"{% endif %}>Contact</a></nav>
+{% endwith %}</header>
+<main>{% block content %}{% endblock %}</main>
+<footer>© {% now "Y" %} Panda. New posts every other Sunday.</footer>
+</div>
+</body>
+</html>

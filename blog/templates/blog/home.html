@@ -1,0 +1,8 @@
+{% extends "blog/base.html" %}
+{% block content %}
+{% for post in posts %}
+<a class="item" href="{{ post.get_absolute_url }}"><div class="meta">{{ post.published_at|date:"M j, Y" }} · {{ post.minutes }} min read</div><h2>{{ post.title }}</h2><p>{{ post.blurb }}</p></a>
+{% empty %}
+<p>No posts yet.</p>
+{% endfor %}
+{% endblock %}

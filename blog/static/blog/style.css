@@ -1,0 +1,32 @@
+:root{--bg:#f5f7f6;--ink:#1d2740;--mute:#5d6678;--line:#d9dee3;--accent:#c98a0b;--card:#ffffff;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#141a2b;--ink:#eef1f6;--mute:#a3acbf;--line:#2b3550;--accent:#f0b340;--card:#1b2340;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#141a2b;--ink:#eef1f6;--mute:#a3acbf;--line:#2b3550;--accent:#f0b340;--card:#1b2340;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 "DM Sans",system-ui,sans-serif}
+.wrap{max-width:640px;margin:0 auto;padding:28px 22px 64px}
+header{padding:20px 0 28px;border-bottom:2px solid var(--ink)}
+header a{color:inherit;text-decoration:none}
+h1,h2{font-family:Fraunces,Georgia,serif;line-height:1.15;margin:0}
+h1{font-size:clamp(2.2rem,8vw,3.1rem);font-weight:700;letter-spacing:-.02em}
+.by{margin:8px 0 0;font-weight:500;color:var(--accent)}
+.tag{color:var(--mute);margin:10px 0 0;max-width:30em}
+nav{display:flex;gap:22px;flex-wrap:wrap;margin-top:22px}
+nav a{color:var(--mute);text-decoration:none;font-weight:500;padding-bottom:4px;border-bottom:2px solid transparent}
+nav a:hover{color:var(--ink)}
+nav a[aria-current]{color:var(--ink);border-bottom-color:var(--accent)}
+.item{display:block;padding:24px 0;border-bottom:1px solid var(--line);color:inherit;text-decoration:none}
+.item h2{font-size:1.55rem;font-weight:500}
+.item:hover h2,.item:focus-visible h2{color:var(--accent)}
+.item p{margin:8px 0 0;color:var(--mute)}
+.meta{font-size:.9rem;color:var(--mute);margin-bottom:6px}
+.post h2{font-size:clamp(2rem,7vw,2.6rem);font-weight:700;letter-spacing:-.015em;margin-top:28px}
+.post .meta{margin-top:12px}
+.post p{font-family:Fraunces,Georgia,serif;font-weight:500;font-size:1.12rem;line-height:1.75;margin:1.1em 0}
+.back{display:inline-block;margin-top:24px;color:var(--ink);font-weight:500;border-bottom:2px solid var(--accent);text-decoration:none}
+.note{margin-top:40px;padding:18px 20px;background:var(--card);border-left:4px solid var(--accent)}
+.note p{font-family:"DM Sans",sans-serif;font-size:1rem;margin:0;color:var(--mute)}
+footer{margin-top:40px;color:var(--mute);font-size:.9rem}
+a:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.draft{font-weight:500;color:var(--accent)}
