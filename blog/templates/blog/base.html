@@ -12,13 +12,13 @@
 <body>
 <div class="wrap">
 <header><a href="{% url 'home' %}"><h1>Small Good Things</h1></a>
-<p class="by">by Panda</p>
+<p class="by">by Anup Panda</p>
 <p class="tag">Notes on slow mornings, simple meals and a home that feels like yours.</p>
 {% with here=request.resolver_match.url_name %}
 <nav><a href="{% url 'home' %}"{% if here == 'home' or here == 'post' %} aria-current="page"{% endif %}>Home</a><a href="{% url 'about' %}"{% if here == 'about' %} aria-current="page"{% endif %}>About the author</a><a href="{% url 'contact' %}"{% if here == 'contact' %} aria-current="page"{% endif %}>Contact</a></nav>
 {% endwith %}</header>
 <main>{% block content %}{% endblock %}</main>
-<footer>© {% now "Y" %} Panda. New posts every other Sunday.</footer>
+<footer>© {% now "Y" %} Anup Panda. New posts every other Sunday.</footer>
 </div>
 </body>
 </html>
